@@ -1,0 +1,53 @@
+{
+    "name": "rampsend/rampsend-laravel",
+    "description": "Rampsend for Laravel: a mail driver, a facade and webhook verification.",
+    "type": "library",
+    "keywords": [
+        "rampsend",
+        "laravel",
+        "email",
+        "mail",
+        "webhooks"
+    ],
+    "homepage": "https://rampsend.com",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "illuminate/http": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/mail": "^10.0 || ^11.0 || ^12.0",
+        "illuminate/support": "^10.0 || ^11.0 || ^12.0",
+        "rampsend/rampsend-php": "^0.1",
+        "symfony/mailer": "^6.2 || ^7.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rampsend\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Rampsend\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Rampsend\\Laravel\\RampsendServiceProvider"
+            ],
+            "aliases": {
+                "Rampsend": "Rampsend\\Laravel\\Facades\\Rampsend"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

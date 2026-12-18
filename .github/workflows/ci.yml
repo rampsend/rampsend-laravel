@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["8.2", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+      - run: composer validate --strict
+      # Resolve rampsend/rampsend-php from its own public repository (its tags), so CI also works
+      # before a new version reaches Packagist.
+      - run: composer config repositories.rampsend-php vcs https://github.com/rampsend/rampsend-php
+      - run: composer update --no-interaction --no-progress --prefer-stable
+      - run: vendor/bin/phpunit
